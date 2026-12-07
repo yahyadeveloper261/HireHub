@@ -23,6 +23,11 @@ const userSchema = new mongoose.Schema(
       enum: ["candidate", "employer", "admin"],
       default: "candidate",
     },
+    isBlocked: {
+      type: Boolean,
+      default: false,
+    },
+    refreshTokenHash: { type: String, default: null, select: false },
   },
   { timestamps: true },
 );

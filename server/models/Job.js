@@ -51,7 +51,14 @@ const jobSchema = new mongoose.Schema(
       default: "open",
     },
   },
+
   { timestamps: true },
 );
+
+jobSchema.index({
+  title: "text",
+  description: "text",
+  skills: "text",
+});
 
 export const Job = mongoose.model("Job", jobSchema);
