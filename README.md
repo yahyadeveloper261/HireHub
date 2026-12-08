@@ -6,6 +6,18 @@ A full-stack Job Portal application built using the MERN Stack, featuring separa
 
 **[Visit HireHub Website](https://a508c6a3-hirehub.balochyahya753.workers.dev/)**
 
+## 🔑 Demo Login Credentials
+
+Use the following accounts to explore different user roles:
+
+| Role | Email | Password |
+|---|---|---|
+| Candidate | demo-candidate@example.com | DemoCandidate123 |
+| Employer | demo-employer@example.com | DemoEmployer123 |
+| Admin | demo-admin@example.com | DemoAdmin123 |
+
+Note: These are demonstration accounts.
+
 ## 📌 About The Project
 
 HireHub is a full-stack job portal where candidates can search and apply for jobs, employers can create and manage job listings, and admins can manage users, jobs, and applications.
