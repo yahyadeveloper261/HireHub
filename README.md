@@ -18,6 +18,10 @@ Use the following accounts to explore different user roles:
 
 Note: These are demonstration accounts.
 
+## 🎥 Project Demo Video
+
+▶️ [Watch HireHub Live Demo on YouTube](https://youtu.be/p-C338mv1OM)
+
 ## 📌 About The Project
 
 HireHub is a full-stack job portal where candidates can search and apply for jobs, employers can create and manage job listings, and admins can manage users, jobs, and applications.
