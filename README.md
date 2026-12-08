@@ -1,80 +1,165 @@
-# HireHub — MERN Stack Job Portal
+# HireHub – MERN Stack Job Portal
 
-HireHub is a full-stack job portal built using the MERN Stack. It connects employers with candidates and provides role-based authentication, job management, and application management.
+A full-stack Job Portal application built using the MERN Stack, featuring separate dashboards and role-based access for Candidates, Employers, and Admins.
 
-## 🚀 Tech Stack
+## 🌐 Live Demo
+
+**[Visit HireHub Website](https://a508c6a3-hirehub.balochyahya753.workers.dev/)**
+
+## 📌 About The Project
+
+HireHub is a full-stack job portal where candidates can search and apply for jobs, employers can create and manage job listings, and admins can manage users, jobs, and applications.
+
+The application provides a role-based authentication system with dedicated dashboards for each user role.
+
+## ✨ Features
+
+### 👨‍💻 Candidate
+- Register and login
+- Browse and search jobs
+- Filter jobs by location and job type
+- View job details
+- Apply for jobs with PDF resume upload
+- Save and remove favorite jobs
+- Track application status
+- View personal dashboard
+
+### 🏢 Employer
+- Employer dashboard
+- Create, edit, and delete jobs
+- Manage job listings
+- View candidate applications
+- Update application status
+- Email notifications for application status updates
+
+### 🛡️ Admin
+- Admin dashboard with statistics
+- Manage users
+- Block and unblock users
+- Delete users
+- Manage job listings
+- Update job status
+- Manage applications
+
+### 🔐 Authentication & Security
+- JWT-based authentication
+- Role-based access control (RBAC)
+- Protected routes
+- Access and refresh token authentication
+- Password hashing
+- Secure resume uploads
+
+## 🛠️ Tech Stack
 
 **Frontend**
 - React.js
+- Vite
 - Tailwind CSS
-- JavaScript
+- React Router
+- Axios
 
 **Backend**
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
-
-**Authentication & Security**
 - JWT Authentication
-- bcrypt Password Hashing
-- Zod Validation
-- Role-Based Authorization
+- Nodemailer
+- Multer
 
-## ✨ Features
+**Cloud & Deployment**
+- Cloudinary – Resume Storage
+- MongoDB Atlas – Database
+- Cloudflare Workers – Frontend Hosting
+- Northflank – Backend Hosting
 
-- Candidate and Employer registration and login
-- Separate dashboards for Candidates and Employers
-- Employers can create, update, and close job postings
-- Candidates can search and filter jobs
-- Candidates can apply with PDF resumes and cover letters
-- Employers can view applicants and download resumes
-- Prevent duplicate applications
-- Pagination and job filters
+## 📸 Screenshots
 
-## 📁 Project Structure
+### Desktop
 
-```text
-HireHub/
-├── client/
-│   ├── src/
-│   ├── public/
-│   └── package.json
-├── server/
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   ├── middleware/
-│   └── package.json
-├── .gitignore
-└── README.md
-```
+| Home Page | All Jobs |
+|---|---|
+| ![Home](screenshots/desktop/home.png) | ![All Jobs](screenshots/desktop/all-jobs.png) |
 
-## ⚙️ Installation
+| Login | About |
+|---|---|
+| ![Login](screenshots/desktop/login.png) | ![About](screenshots/desktop/about.png) |
+
+| Candidate Dashboard | Saved Jobs |
+|---|---|
+| ![Candidate Dashboard](screenshots/desktop/candidate-dashboard.png) | ![Saved Jobs](screenshots/desktop/savedJobs.png) |
+
+| Employer Dashboard | Employer Applications |
+|---|---|
+| ![Employer Dashboard](screenshots/desktop/employer-dashboard.png) | ![Employer Applications](screenshots/desktop/employer-applications.png) |
+
+| Admin Jobs | Admin Manage Users |
+|---|---|
+| ![Admin Jobs](screenshots/desktop/admin-jobs-control.png) | ![Manage Users](screenshots/desktop/admin-manage-user.png) |
+
+### Mobile Responsive Design
+
+| Home | All Jobs |
+|---|---|
+| ![Mobile Home](screenshots/mobile/home.png) | ![Mobile Jobs](screenshots/mobile/all-jobs.png) |
+
+| Admin Dashboard | Manage Jobs |
+|---|---|
+| ![Admin Dashboard](screenshots/mobile/admin-dashboard.png) | ![Manage Jobs](screenshots/mobile/manage-jobs-admin.png) |
+
+| Employer Applications | Saved Jobs |
+|---|---|
+| ![Employer Applications](screenshots/mobile/employer-applications.png) | ![Saved Jobs](screenshots/mobile/savedJobs-candidate.png) |
+
+## ⚙️ Installation & Setup
 
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/HireHub.git
+git clone https://github.com/yahyadeveloper261/HireHub.git
+```
+
+### 2. Navigate to Project
+
+```bash
 cd HireHub
 ```
 
-### 2. Backend Setup
+### 3. Setup Backend
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file using `.env.example` and configure your MongoDB URI and JWT secret.
+Create a `.env` file inside the server folder:
 
-### 3. Start Backend
+```env
+PORT=5000
+NODE_ENV=development
+MONGO_URI=your_mongodb_connection_string
+
+FRONTED_URL=http://localhost:5173
+
+ACCESS_TOKEN_SECRET=your_access_token_secret
+REFRESH_TOKEN_SECRET=your_refresh_token_secret
+
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+
+EMAIL_USER=your_email
+EMAIL_PASS=your_email_app_password
+EMAIL_FROM=your_email
+```
+
+Start backend:
 
 ```bash
 npm run dev
 ```
 
-### 4. Frontend Setup
+### 4. Setup Frontend
 
 Open another terminal:
 
@@ -83,28 +168,60 @@ cd client
 npm install
 ```
 
-Create a `.env` file using `.env.example` and configure the API URL.
+Create a `.env` file inside the client folder:
 
-### 5. Start Frontend
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start frontend:
 
 ```bash
 npm run dev
 ```
 
-## 🔐 Authentication
+Open the local development URL shown in your terminal.
 
-- JWT-based authentication
-- Secure password hashing with bcrypt
-- Zod request validation
-- Protected routes
-- Role-based authorization for Candidates and Employers
+## 📁 Project Structure
 
-## 📌 Project Status
+```text
+HireHub/
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── context/
+│   │   ├── services/
+│   │   └── App.jsx
+│   │
+│   └── package.json
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   └── package.json
+│
+├── screenshots/
+│   ├── desktop/
+│   └── mobile/
+│
+└── README.md
+```
 
-Currently under development.
-
-## 👨‍💻 Developer
+## 👨‍💻 Author
 
 **Muhammad Yahya**
 
-GitHub: https://github.com/yahyadeveloper261
+MERN Stack Developer
+
+- GitHub: [@yahyadeveloper261](https://github.com/yahyadeveloper261)
+- LinkedIn: [Muhammad Yahya](https://www.linkedin.com/in/muhammad-yahya-117607393/)
+
+---
+
+⭐ If you find this project useful, consider giving it a star on GitHub!
