@@ -198,6 +198,29 @@ npm run dev
 
 Open the local development URL shown in your terminal.
 
+## 📬 API Testing (Postman)
+
+HireHub provides a Postman collection to test backend REST APIs.
+
+**Postman Collection:** [Download HireHub API Collection](postman/HireHub.postman_collection.json)
+
+### Included API Modules
+- Authentication (Register, Login, Logout, Refresh Token)
+- Jobs (Create, Read, Update, Delete)
+- Applications (Apply, View, Update Status)
+- Saved Jobs (Save, View, Remove)
+- Admin (Users, Jobs, Applications Management)
+
+### How to Use
+1. Download the Postman collection from the link above.
+2. Import it into Postman.
+3. Check the `BASE_URL` collection variable.
+4. Login with your account to get an access token.
+5. Test the APIs using the appropriate user role.
+
+**Note:** Replace `jobId`, `applicationId`, and `userId` with valid MongoDB document IDs when needed.
+
+
 ## 📁 Project Structure
 
 ```text
@@ -225,6 +248,9 @@ HireHub/
 ├── screenshots/
 │   ├── desktop/
 │   └── mobile/
+│
+├── postman/
+│   └── HireHub.postman_collection.json
 │
 └── README.md
 ```
